@@ -1,0 +1,10 @@
+# Netlify fills in $URL with the site's address, which link previews need in full.
+[build]
+  command = "mkdir -p dist && cp preview.png dist/ && sed \"s|SITE_URL|$URL|g\" index.html > dist/index.html"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll-stopping edit styles</title>
+<meta name="description" content="45 video editing styles and motion graphics templates, each with its proper name, a moving illustration and how to build it.">
+<meta name="theme-color" content="#120e15">
+<meta property="og:type" content="website"><meta property="og:title" content="Scroll-stopping edit styles"><meta property="og:description" content="45 video editing styles and motion graphics templates, each with its proper name, a moving illustration and how to build it.">
+<meta property="og:url" content="SITE_URL/"><meta property="og:image" content="SITE_URL/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231c28'/%3E%3Crect x='10' y='5' width='12' height='22' rx='3' fill='%23f0856a'/%3E%3Cpath d='M14 12v8l6-4z' fill='%23120e15'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#120e15;--ink:#f5eee6;--soft:#c0b5ba;--line:rgba(245,238,230,.14);--ac:#f0856a;--head:"General Sans","Helvetica Neue",Arial,sans-serif;--text:Gambetta,Georgia,"Times New Roman",serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:72px;scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 18px/1.5 var(--text);font-synthesis:none;overflow-x:clip}
+#sky{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:-1;aspect-ratio:auto;border-radius:0;background:var(--bg)}
+.band{padding:clamp(48px,6.5vw,96px) max(18px,calc(50vw - 620px),4vw)}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3,b,dt{font-family:var(--head);font-weight:600}
+h1,h2{letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(32px,4.3vw,50px);line-height:1.06}
+h2{font-size:clamp(30px,3.9vw,46px);line-height:1.08}
+h3{font-size:23px;line-height:1.15;letter-spacing:-.012em}
+a{color:var(--ac);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+canvas{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;background:#1d1721}
+#cuts{--ac:#f0856a}#looks{--ac:#72c5c1}#styles{--ac:#dc9fbb}#templates{--ac:#e4b872}#combos{--ac:#f0856a}
+
+/* Style player */
+#player{--sw:clamp(236px,min(27vw,36vh),324px);display:grid;grid-template:"intro reel" auto "name reel" auto "now reel" 1fr "ctl reel" auto "strip strip" auto/minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(28px,4vw,64px);padding-block:clamp(28px,3.4vw,48px) 28px}
+.intro{grid-area:intro;display:grid;gap:14px}
+.lead{font-size:20px;line-height:1.42;max-width:44ch;color:var(--soft)}
+#name{grid-area:name;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+#name span{display:block;font-size:16px;color:var(--soft)}
+#name b{display:block;font-size:32px;line-height:1.12;letter-spacing:-.02em;color:var(--ac)}
+#now{grid-area:now;display:grid;gap:10px;align-content:start;min-height:252px;margin-top:8px}
+#now button{all:unset;cursor:pointer;display:flex;align-items:center;width:100%;min-height:36px}
+#now button:focus-visible{outline:2px solid var(--ac)}
+#now .steps li{padding-block:0}#now .steps li::before{top:15px}#now .steps li::after{top:27px!important;bottom:-10px!important}
+#reel{grid-area:reel;position:relative;display:flex;align-items:center;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:30px calc(50% - var(--sw)/2);overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+#reel::-webkit-scrollbar,nav::-webkit-scrollbar,#strip::-webkit-scrollbar{display:none}
+.slide{flex:none;width:var(--sw);scroll-snap-align:center;scroll-snap-stop:always;cursor:pointer;opacity:.3;transform:scale(.8);transition:opacity .45s,transform .55s var(--ease)}
+.slide canvas{border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 0 8px #0c090e,0 0 0 9px rgba(255,255,255,.1)}
+.slide.is{opacity:1;transform:none}
+.slide.is canvas{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 0 8px #0c090e,0 0 0 9px rgba(255,255,255,.14),0 0 80px -6px color-mix(in srgb,var(--ac) 45%,transparent)}
+#ctl{grid-area:ctl;display:grid;gap:6px;margin-top:14px}
+.btns{display:flex;gap:10px}.btns button{flex:none;width:52px}.btns #next{flex:1;width:auto}.btns [hidden]{display:none}.btns #link{height:44px;width:44px}.btns{align-items:center}#said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btns button{font:600 16px/1.2 var(--head);height:52px;padding:0;border:1px solid var(--line);border-radius:26px;background:#231c28;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s,transform .2s;touch-action:manipulation}
+.btns button:active{transform:scale(.96)}
+.btns svg{width:20px;height:20px;fill:currentColor;flex:none}
+#next{justify-content:space-between;padding:0 18px 0 22px;gap:12px;background:var(--ink);color:#17121a;border:0}
+#next span{text-align:left;text-wrap:balance}
+#scrub{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;touch-action:pan-y;--v:0%}
+#scrub::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ac) var(--v),#4a404f var(--v))}
+#scrub::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);margin-top:-8px}
+#scrub::-moz-range-track{height:4px;background:#4a404f}#scrub::-moz-range-progress{height:4px;background:var(--ac)}#scrub::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--ink)}
+#strip{grid-area:strip;position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:24px;padding:6px 4px;overscroll-behavior-x:contain}
+#strip button{all:unset;cursor:pointer;flex:none;width:50px;border-radius:9px;opacity:.5;transition:opacity .3s,box-shadow .3s}
+#strip button.gap{margin-left:18px}
+#strip canvas{border-radius:8px}
+#strip button.is{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac)}
+#strip button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+.steps{list-style:none;display:grid;gap:2px}
+.steps li{position:relative;padding:4px 0 4px 22px;font-size:17px;line-height:1.35;color:#a497a0;transition:color .35s}
+.steps li::before{content:"";position:absolute;left:3px;top:12px;width:7px;height:7px;border-radius:50%;background:#5d5262;transition:background .35s,box-shadow .35s,transform .35s}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6px;top:23px;bottom:-9px;width:1px;background:var(--line)}
+.steps li.on{color:var(--ink)}
+.steps li.on::before{background:var(--ac);transform:scale(1.25);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,transparent)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 max(6px,calc(50vw - 632px),calc(4vw - 12px))}
+nav a{flex:none;color:var(--soft);font:600 15px/1.4 var(--head);text-decoration:none;padding:15px 12px;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+nav a.on{color:var(--ink);border-color:var(--ac)}
+.head{display:grid;gap:12px;margin-bottom:clamp(30px,4vw,56px)}
+.head p{max-width:58ch;color:var(--soft);font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:clamp(48px,5vw,72px) clamp(28px,4vw,56px)}
+.card{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 clamp(16px,2vw,26px);align-items:start}
+.card>button{all:unset;cursor:pointer;display:block;border-radius:16px;grid-row:1/3;transition:transform .5s var(--ease)}
+.card canvas{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 50px -18px #000;transition:box-shadow .5s}
+.card>button:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.txt{display:grid;gap:7px;margin-bottom:12px;line-height:1.4}
+.txt small{font-size:16px;color:var(--soft);line-height:1.3}
+.more{display:grid;gap:12px}
+dl{display:grid;gap:6px;font-size:16px;line-height:1.38;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+dl div{display:block}dt{display:inline;color:var(--ink);font-size:14px;margin-right:3px}dd{display:inline}
+.more>a{font:600 15px/1.4 var(--head);justify-self:start;padding-block:8px}
+.slang{justify-self:start;font:600 13px/1.5 var(--head);color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);padding:1px 9px;border-radius:11px}
+.rec{display:grid;gap:44px}
+.rec p{color:var(--soft);margin-top:4px}
+.track{display:grid;grid-template-columns:3fr 5fr 3fr;gap:6px;margin-top:16px}
+.track a{display:flex;gap:14px;align-items:center;padding:10px;border-radius:14px;background:rgba(29,23,33,.86);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:600 17px/1.25 var(--head);transition:border-color .3s}
+.track canvas{width:62px;flex:none;border-radius:8px}
+.track small{display:block;font:400 16px/1.3 var(--text);color:var(--soft);margin-top:3px}
+footer{border-top:1px solid var(--line)}footer p{max-width:72ch;font-size:16.5px;color:var(--soft)}footer p+p{margin-top:10px}
+@media(hover:hover){.card:hover>button{transform:translateY(-5px)}.card:hover canvas{box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 70%,transparent),0 30px 60px -18px #000,0 0 60px -14px var(--ac)}.btns button:hover{background:#33293a}#next:hover{background:#fff}#strip button:hover,.slide:not(.is):hover{opacity:.8}nav a:hover{color:var(--ink)}.track a:hover{border-color:var(--ac)}}
+@media(max-width:820px){
+#player{--sw:clamp(180px,min(56vw,27svh),300px);grid-template:"intro" auto "name" auto "reel" auto "ctl" auto "strip" auto "now" auto/minmax(0,1fr);padding-top:22px;padding-bottom:26px}
+.intro{gap:8px}.lead{font-size:18px}
+#name{margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#name b{order:-1;font-size:25px}#name span{flex:none}
+#reel{margin-inline:calc(-1*max(18px,4vw));padding-block:24px 26px;-webkit-mask-image:none;mask-image:none}
+#ctl{margin-top:0}
+#strip{margin:16px calc(-1*max(18px,4vw)) 0;padding-inline:max(18px,4vw)}
+#now{min-height:0;margin-top:18px}#now button{min-height:44px}#now .steps li::before{top:19px}#now .steps li::after{top:31px!important;bottom:-14px!important}
+.track{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:520px){#player{--sw:176px}}
+@media(max-width:560px){.card{grid-template-columns:minmax(0,46%) minmax(0,1fr)}.card>button{grid-row:1}.more{grid-column:1/-1;margin-top:18px}h3{font-size:21px}.txt{font-size:17px;line-height:1.34;margin:0}.rec{gap:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<section class="band" id="player" aria-label="Style player">
+<header class="intro"><h1>Scroll-stopping edit styles and motion templates</h1><p class="lead">The proper name for each look, a moving illustration of it, and how to build it.</p></header>
+<div id="name"></div>
+<div id="reel" tabindex="0" role="group" aria-label="Styles. Swipe, or use the left and right arrow keys."></div>
+<div id="ctl"><div class="btns"><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub through this style"><button id="link" hidden aria-label="Copy a link to this style"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="fill:none"><path d="M8.300 11.700a3.600 3.600 0 0 0 5.100 0l2.800-2.800a3.600 3.600 0 0 0-5.100-5.100l-1 1M11.700 8.300a3.600 3.600 0 0 0-5.100 0l-2.800 2.800a3.600 3.600 0 0 0 5.100 5.100l1-1"/></svg></button><span id="said" role="status"></span></div><div class="btns"><button id="prev" aria-label="Previous style"><svg viewBox="0 0 20 20"><path d="M12.7 3.3 6 10l6.700 6.700 1.500-1.500L9 10l5.200-5.200z"/></svg></button><button id="play"></button><button id="next"><span></span><svg viewBox="0 0 20 20"><path d="M7.300 3.300 14 10l-6.700 6.700-1.500-1.500L11 10 5.800 4.800z"/></svg></button></div></div>
+<div id="strip" role="group" aria-label="All styles"></div>
+<div id="now"></div>
+</section>
+<nav aria-label="Sections"><a href="#cuts">Cuts</a><a href="#looks">Camera and composite</a><a href="#styles">Motion styles</a><a href="#templates">Templates</a><a href="#combos">Combinations</a></nav>
+<main>
+<section class="band" id="cuts"><div class="head"><h2>Cuts and edit techniques</h2><p>These happen in the timeline and need no graphics. The steps beside each frame light up as the move plays. Select a frame to open it in the player.</p></div><div class="grid"></div></section>
+<section class="band" id="looks"><div class="head"><h2>Camera and compositing looks</h2><p>These change how the shot itself looks, either in camera or by layering it afterwards.</p></div><div class="grid"></div></section>
+<section class="band" id="styles"><div class="head"><h2>Motion graphics styles</h2><p>Whole visual languages. Pick one per reel and keep to it.</p></div><div class="grid"></div></section>
+<section class="band" id="templates"><div class="head"><h2>Motion graphics templates</h2><p>The parts you buy or build once and refill. In Premiere Pro the file type is a Motion Graphics Template (.mogrt). Use these names as search terms in template libraries.</p></div><div class="grid"></div></section>
+<section class="band" id="combos"><div class="head"><h2>Combinations to try first</h2><p>One hook, one body style and one finish for each kind of reel. Timings are starting points for a 30-second reel.</p></div><div class="rec"></div></section>
+</main>
+<footer class="band"><p>“Creator term” marks names used by short-form editors that are not standard film or design vocabulary. Everything else is an established term, though studios differ on the edges. The illustrations are original drawings, not stills from the works named, and the names and figures in them are made up.</p>
+<p>Further definitions: <a href="https://nofilmschool.com/editor-glossary">No Film School editor glossary</a>, <a href="https://www.adobe.com/creativecloud/video/post-production/cuts-in-film">Adobe on cuts in film</a>, <a href="https://www.storyblocks.com/resources/tutorials/types-of-motion-graphics">Storyblocks on types of motion graphics</a>, <a href="https://photography.tutsplus.com/articles/collage-animation-in-after-effects--cms-93666">Tuts+ collage animation course</a>, <a href="https://motionarray.com/browse/motion-graphics-templates">Motion Array template categories</a>.</p></footer>
+<script>
+{
+const $=s=>document.querySelector(s),B='#2f6672',Y='#e8b45a',R='#d9583f',K='#17121a',W='#f6efe6',S='#a5c1c0',G='#c2b7ae',D='#584f5e',SK='#d99c75';
+let g;
+const cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},out=(t,a,b)=>1-(1-cl((t-a)/(b-a)))**3,mix=(a,b,k)=>a+(b-a)*k,TAU=Math.PI*2,rnd=n=>{const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)},step=(t,n)=>Math.floor(t*n)/n;
+const GR={[Y]:['#dda650','#9a6530'],[S]:['#8fb1b1','#4d757d'],[R]:['#c9503a','#7d2a24'],[B]:['#2b5f6c','#132e39'],[W]:['#ece3d7','#c4b6a7'],[K]:['#241c29','#0d0a10'],[D]:['#4d4353','#261f2b']},bg=c=>{const q=GR[c];if(q){const l=g.createLinearGradient(0,0,60,320);l.addColorStop(0,q[0]);l.addColorStop(1,q[1]);g.fillStyle=l}else g.fillStyle=c;g.fillRect(-400,-400,1000,1200)},
+Q=(x,y,w,h,c,r=0)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),r);g.fill()},
+C=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU);g.fill()},
+P=(pts,c)=>{g.fillStyle=c;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill()},
+L=(pts,c,w=3)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()},
+T=(s,x,y,z,c=K,al='center',w=900)=>{g.fillStyle=c;g.font=`600 ${z}px "General Sans",Arial,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y)},
+at=(x,y,s,r,f,a=1)=>{g.save();g.translate(x,y);g.scale(s,s);g.rotate(r);g.globalAlpha*=a;f();g.restore()},
+clip=(x,y,w,h,f)=>{g.save();g.beginPath();g.rect(x,y,w,h);g.clip();f();g.restore()},
+guy=(c=B,h=K)=>{g.fillStyle=c;g.beginPath();g.moveTo(-62,110);g.quadraticCurveTo(-60,22,-16,18);g.lineTo(16,18);g.quadraticCurveTo(60,22,62,110);g.closePath();g.fill();{const l=g.createLinearGradient(-62,20,62,110);l.addColorStop(0,'rgba(255,255,255,.2)');l.addColorStop(.5,'rgba(255,255,255,0)');l.addColorStop(1,'rgba(0,0,0,.3)');g.fillStyle=l;g.fill()}Q(-10,0,20,26,'#c98a63',6);C(0,-20,27,SK);g.fillStyle=h;g.beginPath();g.arc(0,-24,28,Math.PI,TAU);g.quadraticCurveTo(10,-34,-28,-24);g.fill();C(-9,-18,2.6,K);C(9,-18,2.6,K);L([[-6,-6],[6,-6]],'#8a4a35',2.5)},
+part=(c=D,h,r=46)=>{const o=new Path2D();o.arc(0,0,r,0,TAU);const hole=(x,y,q)=>{o.moveTo(x+q,y);o.arc(x,y,q,0,TAU)};for(let i=0;i<6;i++)hole(Math.cos(i*TAU/6)*r*.72,Math.sin(i*TAU/6)*r*.72,r*.11);hole(0,0,r*.36);g.fillStyle=c;g.fill(o,'evenodd');const l=g.createLinearGradient(-r,-r,r,r);l.addColorStop(0,'rgba(255,255,255,.34)');l.addColorStop(.45,'rgba(255,255,255,0)');l.addColorStop(1,'rgba(0,0,0,.32)');g.fillStyle=l;g.fill(o,'evenodd');g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=.8;g.beginPath();g.arc(0,0,r*.5,0,TAU);g.stroke()},
+hills=(o,y,c,a,f)=>{g.fillStyle=c;g.beginPath();g.moveTo(-20,340);for(let x=-20;x<=200;x+=4)g.lineTo(x,y+Math.sin((x+o)*f)*a+Math.sin((x+o)*f*2.3)*a*.4);g.lineTo(200,340);g.fill()},
+arrow=(x1,y1,x2,y2,c,w=3)=>{L([[x1,y1],[x2,y2]],c,w);const a=Math.atan2(y2-y1,x2-x1);L([[x2-10*Math.cos(a-.5),y2-10*Math.sin(a-.5)],[x2,y2],[x2-10*Math.cos(a+.5),y2-10*Math.sin(a+.5)]],c,w)},
+ring=(x,y,r,c,w=3,k=1)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.arc(x,y,r,-Math.PI/2,-Math.PI/2+TAU*k);g.stroke()},
+el=(x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fill()},
+sceneA=()=>{bg(S);C(130,80,26,Y);hills(0,200,B,14,.03);Q(60,160,50,70,W);P([[52,160],[85,130],[118,160]],R)},
+sceneB=()=>{bg(Y);at(90,150,1.1,0,()=>part(K,Y));Q(0,235,180,90,R)};
+
+const F={
+match(t){const i=Math.floor(t*3)%3,a=t*3%1;if(i==0){bg(S);at(90,150,1.15,a*1.5,()=>part(D,S))}else if(i==1){bg(R);C(90,150,53,W);L([[90,150],[90,115]],K,5);at(90,150,1,a*3,()=>L([[0,0],[0,-42]],K,3));for(let k=0;k<12;k++)C(90+45*Math.cos(k*TAU/12),150+45*Math.sin(k*TAU/12),2,K)}else{bg(Y);C(90,150-a*6,53,W);Q(0,170,180,160,B);for(let k=0;k<4;k++)Q(60-k*8,184+k*20,60+k*16,5,S,2)}T(['Part','Clock','Sun'][i],90,290,20,W)},
+jump(t){const i=Math.floor(t*6),o=[[90,1.25],[70,1.5],[108,1.2],[88,1.7],[116,1.45],[80,1.3]][i];bg(S);at(o[0],170,o[1],[0,.05,-.04,0,.06,-.03][i],()=>guy());T(['We','cut','every','pause','out','here'][i],90,290,30,Y)},
+smash(t){if(t<.62){bg('#93aba8');C(90,120,30,W);hills(t*30,220,S,8,.03);T('All calm…',90,285,15,D,'center',500)}else{bg(R);const k=(1-p(t,.62,.8))*8;at(90+(rnd(step(t,60))-.5)*k*2,160+(rnd(step(t,50)+3)-.5)*k*2,1+.5*(1-out(t,.62,.7)),-.06,()=>T('BANG',0,0,58,Y))}},
+jl(t){bg(W);const x=14+t*152,b=x>100;clip(20,24,140,112,()=>{at(-2,-20,.92,0,b?sceneB:sceneA)});T('Picture',20,160,12,K,'left',600);Q(20,170,78,30,S,3);Q(100,170,60,30,Y,3);T('A',59,185,14);T('B',130,185,14);T('Sound',20,218,12,K,'left',600);Q(20,228,46,30,S,3);Q(68,228,92,30,Y,3);for(let i=0;i<11;i++)Q(72+i*8,243-4-rnd(i)*7,3,8+rnd(i)*14,K);T('B is heard first',114,274,12,R,'center',800);L([[x,164],[x,264]],R,2.5)},
+ramp(t){bg(S);const x=u=>u+.92*Math.sin(TAU*u)/TAU;Q(0,170,180,150,W);Q(0,160,180,10,D);for(let i=7;i>=0;i--){const u=t-i*.012;if(u>=0)at(-40+x(u)*260,122,.8,x(u)*8,()=>part(B,S),i?.13:1)}const s=u=>280-34*(1+.92*Math.cos(TAU*u));L(Array.from({length:41},(_,i)=>[20+i*3.5,s(i/40)]),K,3);C(20+t*140,s(t),6,R);T('fast',20,302,12,K,'left',600);T('slow',90,302,12,K,'center',600);T('fast',160,302,12,K,'right',600)},
+whip(t){const k=p(t,.42,.58),v=Math.sin(k*Math.PI),n=v>.02?9:1;bg(S);for(let i=0;i<n;i++){g.save();g.globalAlpha=1/(i+1);g.translate(-k*360+(i-(n-1)/2)*v*13,0);clip(0,0,180,320,sceneA);clip(180,0,180,320,()=>at(180,0,1,0,()=>{bg(R);C(90,150,40,Y)}));clip(360,0,180,320,()=>at(360,0,1,0,sceneB));g.restore()}},
+invis(t){const x=mix(230,-150,p(t,.15,.85));clip(0,0,180,320,sceneA);clip(x+50,0,400,320,sceneB);Q(x,0,100,320,K);Q(x+8,0,10,320,'#333')},
+cold(t){if(t<.4){bg(Y);at(90,140,1.1+t*.5,0,()=>part(K,Y));T('It worked.',90,260,28)}else if(t<.7){bg(K);T('3 days',90,140,34,W);T('earlier',90,175,34,W);at(90,235,1,-t*30,()=>{ring(0,0,18,Y,4,.8);})}else{bg(S);at(90,150,1.1,t*2,()=>{part(D,S);L([[-50,-20],[-10,6],[8,-10],[48,30]],K,4)});T('Nothing works.',90,260,22,W)}},
+beat(t){const n=8,i=Math.floor(t*n),a=t*n%1,z=1+.15*(1-out(a,0,.5)),c=[Y,B,R,S,K,Y,W,R][i];bg(c);at(90,130,z,0,()=>{[()=>part(K,c),()=>T('1',0,0,120,Y),()=>guy(Y),()=>part(B,c,60),()=>T('2',0,0,120,W),()=>guy(B),()=>part(R,c),()=>T('GO',0,0,90,W)][i]()});Q(0,250,180,70,K);for(let k=0;k<24;k++){const h=k%3==0?40:14+rnd(k)*10;Q(8+k*7,285-h/2,4,h,k/24<=t?Y:D,2)}},
+freeze(t){const m=Math.min(t,.38),x=mix(-30,90,m/.38),f=t>.38;bg(f?Y:S);if(!f){hills(t*200,240,B,10,.04)}at(x,160+(f?0:Math.sin(t*50)*4),f?1.35:1.1,0,()=>{if(f){g.save();g.shadowColor=W;for(const q of[[5,0],[-5,0],[0,5],[0,-5]]){g.shadowOffsetX=q[0]*4;g.shadowOffsetY=q[1]*4;guy()}g.restore()}guy()});if(f){const k=out(t,.4,.52);Q(-180+k*180,228,180,52,K);T('The buyer',-180+k*196,246,22,W,'left');T('Hates surprises',-180+k*196,266,13,Y,'left',600)}},
+crash(t){const s=t<.33?1:t<.66?mix(1,1.7,out(t,.33,.37)):mix(1.7,2.7,out(t,.66,.7));bg(S);at(90,150,s,0,()=>{for(let i=-3;i<4;i++)Q(i*50-20,-150,4,300,W);guy(R)});T(t<.33?'Wait.':t<.66?'It is':'WRONG',90,285,t<.66?26:40)},
+dolly(t){const k=p(t,.1,.9);bg(D);for(let i=0;i<10;i++){const s=Math.pow(.72,i)*mix(1,2.4,k*(i/9));const w=190*s,h=340*s;Q(90-w/2,150-h/2,w,h,i%2?S:B)}at(90,185,1.05,0,()=>guy(Y))},
+para(t){const o=Math.sin(t*TAU)*40;bg(S);C(120-o*.1,85,26,Y);hills(-o*.4+60,180,'#6b979d',18,.028);hills(-o*1.1,215,'#3f7681',16,.035);hills(-o*2,255,B,12,.05);at(90+o*.9,235,.75,0,()=>guy(R))},
+behind(t){bg(Y);const x=mix(330,-150,t);T('ACTUALLY',x,130,88,K);at(90,190,1.5,0,()=>guy(B))},
+split(t){[sceneA,()=>{bg(R);at(90,150,1.1,0,()=>guy(Y))},sceneB].forEach((f,i)=>{const k=out(t,.05+i*.12,.25+i*.12),d=i%2?1:-1;clip(0,i*107,180,105,()=>at(d*(1-k)*190+Math.sin(t*TAU+i)*3,i*107-82,1,0,()=>clip(0,60,180,170,f)))})},
+bullet(t){bg(K);const a=t*TAU,pt=(x,y,z)=>{const X=x*Math.cos(a)+z*Math.sin(a),Z=-x*Math.sin(a)+z*Math.cos(a),s=220/(220+Z);return[90+X*s,150+y*s,s,Z]};for(let i=0;i<44;i++){const q=pt((rnd(i)-.5)*220,(rnd(i+50)-.5)*230,(rnd(i+90)-.5)*220);C(q[0],q[1],3.2*q[2],q[3]>0?'#4b8490':S)}const v=[];for(const y of[-34,34])for(const[x,z]of[[-34,-34],[34,-34],[34,34],[-34,34]])v.push(pt(x,y,z));const fs=[[0,1,2,3,'#f6d592'],[4,5,6,7,'#8f6227'],[0,1,5,4,Y],[1,2,6,5,'#c08d3f'],[2,3,7,6,Y],[3,0,4,7,'#c08d3f']].map(f=>({c:f[4],q:f.slice(0,4).map(i=>v[i])})).sort((m,n)=>n.q.reduce((s,q)=>s+q[3],0)-m.q.reduce((s,q)=>s+q[3],0));fs.forEach(f=>P(f.q.map(q=>[q[0],q[1]]),f.c));T('Time stopped, camera moving',90,295,11,W,'center',600)},
+hyper(t){const d=(Math.sin(t*TAU)+1)/2;bg(d>.5?S:B);C(mix(30,150,t),60+Math.abs(t-.5)*60,14,Y);P([[90,140],[-60,330],[240,330]],K);for(let i=0;i<7;i++){const z=((i+t*14)%7)/7,s=z*z;Q(90-2-s*5,140+s*190,4+s*10,4+s*26,Y);for(const q of[-1,1])Q(90+q*(12+s*150)-(q<0?s*50:0),140+s*190-s*170-8,s*50+2,s*170+8,i%2?R:W)}},
+zoom(t){const c=[B,Y,R,S];for(let i=0;i<9;i++){const s=Math.pow(2.6,3-i+t*4);if(s<.02)continue;const j=((i%4)+4)%4;at(90,150,s/2.6,0,()=>{Q(-90,-160,180,320,c[j]);Q(-46,60,92,8,j==1?K:W,3);Q(-34,-78,68,121,K,5)})}},
+scrib(t){const q=step(t,24),j=i=>(rnd(q*97+i)-.5)*4;bg(S);at(90,190,1.35,0,()=>guy());const o=[];for(let a=0;a<=20;a++){const h=a/20*Math.PI;o.push([90-Math.cos(h)*50+j(a),152-Math.sin(h)*58+j(a+30)])}L(o,W,4);if(t>.2)L([[58,92],[52,58],[74,76],[90,48],[106,76],[128,58],[122,92],[58,92]].map((v,i)=>[v[0]+j(i),v[1]+j(i+9)]),Y,5);if(t>.45){arrow(150+j(1),240+j(2),122+j(3),180+j(4),R,5);T('him!',142+j(5),260,24,Y)}if(t>.65)for(let i=0;i<5;i++){const a=-2.6+i*.5;L([[90+82*Math.cos(a)+j(i),130+86*Math.sin(a)],[90+100*Math.cos(a)+j(i),130+106*Math.sin(a)]],W,4)}},
+cine(t){bg('#6b4a3a');Q(0,215,180,110,'#432a20');for(let k=0;k<3;k++)L(Array.from({length:26},(_,i)=>[66+k*22+Math.sin(i*.35+t*TAU+k)*(3+i*.28),150-i*4]),`rgba(255,255,255,${.85-k*.15})`,6-k);el(90,226,58,9,'#2c1a14');Q(50,152,76,72,W,12);g.strokeStyle=W;g.lineWidth=9;g.beginPath();g.arc(128,184,17,-1.4,1.5);g.stroke();el(88,155,37,7,'#4a2614');T('Only the steam moves',90,290,13,W,'center',600)},
+kinetic(t){bg(t<.72?B:Y);if(t<.72){const w=[['STOP',62,90,0],['making',38,142,.16],['BORING',45,186,.3],['reels',58,236,.44]];w.forEach(([s,z,y,a],i)=>{if(t>a){const k=out(t,a,a+.09);at(90,y,mix(2.4,1,k),(1-k)*(i%2?-.4:.4),()=>T(s,0,0,z,i%2?W:Y),k)}})}else{const k=out(t,.72,.8);at(90,160,mix(.2,1,k),-Math.PI/2+.0,()=>T('PLEASE',0,0,78,K))}},
+collage(t){const q=step(t,24),k=a=>out(q,a,a+.16),j=i=>(rnd(Math.floor(t*24)+i*7)-.5)*2;bg('#ddd0b8');for(let i=0;i<16;i++)Q(0,i*20,180,.8,'#c9baa0');at(60+j(1),105,k(.02),-.12,()=>P([[-70,-62],[66,-70],[74,60],[-60,70]],R));at(100+j(2),mix(420,170,k(.15)),1,.08,()=>{C(0,0,65,W);part('#3a3a3a','#ddd0b8',58);for(let x=-5;x<6;x++)for(let y=-5;y<6;y++)if(x*x+y*y<27&&x*x+y*y>7)C(x*9,y*9,1.8,'#999')});at(mix(-120,72,k(.35)),255+j(3),1,-.05,()=>{P([[-66,-20],[-40,-23],[0,-19],[40,-22],[68,-18],[65,20],[20,17],[-20,21],[-66,18]],W);T('one bad hole',0,0,18)});if(q>.55)at(130,60,k(.55),.2,()=>{Q(-30,-13,60,26,'rgba(232,180,90,.9)');T('1998',0,0,16)});if(q>.7)L([[140,130],[158,150],[146,172]].map((v,i)=>[v[0]+j(i),v[1]]),B,5)},
+iso(t){bg(Y);const cube=(x,y,h,c)=>{const X=90+(x-y)*28,Z=185+(x+y)*16;P([[X,Z-h-16],[X+28,Z-h],[X,Z-h+16],[X-28,Z-h]],c[0]);P([[X-28,Z-h],[X,Z-h+16],[X,Z+16],[X-28,Z]],c[1]);P([[X+28,Z-h],[X,Z-h+16],[X,Z+16],[X+28,Z]],c[2])};for(let x=-1;x<2;x++)for(let y=-1;y<2;y++){const n=(x+1)*3+y+1,h=8+(Math.sin(t*TAU+n*.8)+1)*30;cube(x,y,h,n%3==0?['#f08a6c',R,'#8a2f1f']:n%3==1?[W,'#d0c5b9','#a89c92']:['#6fa0a8',B,'#1a3f49'])}},
+morph(t){bg(R);const N=120,sh=[()=>58,a=>{const m=TAU/4,x=((a%m)+m)%m-m/2;return Math.min(76,50/Math.cos(x))},a=>50+20*Math.cos(a*5),a=>{const m=TAU/3,x=(((a+Math.PI/2)%m)+m)%m-m/2;return 42/Math.cos(x)*.95}],u=t*4,i=Math.floor(u)%4,k=p(u%1,.4,1);const o=[];for(let n=0;n<N;n++){const a=n/N*TAU,r=mix(sh[i](a),sh[(i+1)%4](a),k);o.push([90+r*Math.cos(a+t*TAU),150+r*Math.sin(a+t*TAU)])}P(o,Y)},
+liquid(t){bg(S);const y=mix(330,70,p(t,.05,.6)),q=t>.7?p(t,.7,.98)*360:0;g.save();g.translate(0,-q);hills(t*380,y+16,'#6fa0a8',12,.03);hills(-t*300,y+30,B,14,.035);g.restore();const bl=(x,y,r,s)=>{const o=[];for(let a=0;a<40;a++){const h=a/40*TAU;o.push([x+(r+Math.sin(h*3+t*20+s)*r*.1)*Math.cos(h),y+(r+Math.cos(h*2+t*17+s)*r*.12)*Math.sin(h)])}P(o,Y)};const e=out(t,.2,.45);bl(90,160,46*e,0);bl(90+58*e,110,13*e,2);bl(90-52*e,205,17*e,4);T('Splash',90,160,21*e+.1,K)},
+stop(t){const q=step(t,20),n=q*3%1,h=Math.abs(Math.sin(n*Math.PI)),x=mix(20,160,q),j=(rnd(Math.floor(t*20))-.5)*.08;bg('#7f9e9d');Q(0,225,180,100,'#b9794a');el(x,234,26-h*8,6,'#8f5a34');at(x,210-h*50,1,j,()=>{g.scale(1+(.5-h)*.15,1-(.5-h)*.15);Q(-24,-32,48,52,R,18);C(-9,-12,6,W);C(9,-12,6,W);C(-8,-11,2.8,K);C(10,-11,2.8,K);Q(-18,16,12,12,'#8a2f1f',4);Q(6,16,12,12,'#8a2f1f',4)});T(`frame ${Math.floor(t*20)+1}`,90,292,14,W,'center',600)},
+explode(t){bg(S);const k=p(t,.12,.45)*(1-p(t,.85,.99)),l=[['Cap',Y,'#a87732',-1.5],['Seal',R,'#8a2f1f',-.5],['Bearing',W,'#a89c92',.5],['Housing',B,'#1a3f49',1.5]];g.setLineDash([4,5]);L([[75,40],[75,290]],D,1.5);g.setLineDash([]);[...l].reverse().forEach(([n,c,d,o])=>{const y=160+o*mix(17,62,k),r=n=='Housing'?52:n=='Cap'?46:40;el(75,y+13,r,r*.36,d);Q(75-r,y,r*2,13,d);el(75,y,r,r*.36,c);el(75,y,r*.36,r*.13,K);if(k>.5){g.globalAlpha=(k-.5)*2;L([[75+r-4,y],[136,y-8]],K,1.5);T(n,176,y-18,12,K,'right',700);g.globalAlpha=1}})},
+trim(t){bg(B);const k=a=>p(t,a,a+.35)*(1-p(t,.92,1));ring(90,145,62,W,4,k(.02));ring(90,145,24,W,4,k(.2));for(let i=0;i<6;i++)ring(90+44*Math.cos(i*TAU/6),145+44*Math.sin(i*TAU/6),7,Y,3,k(.28+i*.03));const m=k(.5);L([[90-62*m,235],[90+62*m,235]],S,2.5);if(m>.9){L([[28,226],[28,244]],S,2.5);L([[152,226],[152,244]],S,2.5);T('Ø 120',90,258,16,W)}},
+half(t){bg('#e6dac4');g.globalCompositeOperation='multiply';const f=(c,ox,oy,a)=>{for(let x=-1;x<20;x++)for(let y=-1;y<34;y++){const X=x*10+(y%2)*5+ox,Z=y*10+oy,cx=90+30*Math.cos(t*TAU+a),cy=150+30*Math.sin(t*TAU+a),d=Math.hypot(X-cx,Z-cy);const r=6.4*cl(1.15-d/92);if(r>.4)C(X,Z,r,c)}};f('#d9583f',0,0,0);f('#2f7584',2,3,2.4);g.globalCompositeOperation='source-over';T('INK',90,285,40,K)},
+glitch(t){bg(K);const q=Math.floor(t*30),on=(t>.2&&t<.42)||(t>.68&&t<.82),a=on?4+rnd(q)*4:1;g.globalCompositeOperation='screen';for(const[c,d]of[['#ff0040',-1],['#00ff80',0],['#3050ff',1]])for(let i=0;i<14;i++){const o=on&&rnd(q+i*3)>.7?(rnd(q*2+i)-.5)*40:0;clip(0,95+i*8,180,8,()=>T('ERROR',90+d*a+o,150,48,c))}g.globalCompositeOperation='source-over';if(on)for(let i=0;i<6;i++)Q(rnd(q+i)*150,rnd(q+i*9)*300,rnd(q+i*4)*70,5,[Y,B,W][i%3]);T(on?'signal lost':'signal ok',90,215,15,W,'center',500)},
+cel(t){const q=step(t,24);bg(S);const u=q*2%1,h=4*u*(1-u),x=mix(10,170,q),v=Math.abs(1-2*u),y=230-h*150;Q(0,250,180,80,B);el(x,254,28-h*14,5,'#1a3f49');g.save();g.translate(x,y);const a=u<.08||u>.92;g.rotate(a?0:Math.atan2(-(1-2*u)*600,320));g.scale(a?1.45:1+v*.4,a?.6:1-v*.25);C(0,0,23,K);C(0,0,20,Y);el(-6,-7,6,4,W);g.restore();if(a)for(let i=0;i<5;i++){const w=Math.PI+.4+i*.6;L([[x+34*Math.cos(w),248+20*Math.sin(w)],[x+50*Math.cos(w),248+34*Math.sin(w)]],K,4)}},
+bento(t){bg('#211a26');const a=p(t,.15,.3)-p(t,.75,.9),b=p(t,.42,.57)-p(t,.75,.9),w=mix(76,106,a),h=mix(90,130,b);const X=12+w+8,rw=180-12-X;Q(12,20,w,h,B,12);at(12+w/2,20+h/2,.6+a*.15,t*3,()=>part(W,B));Q(X,20,rw,h,Y,12);T('4x',X+rw/2,20+h/2,24);const y2=28+h;Q(12,y2,156,80,'#3a3040',12);for(let i=0;i<8;i++){const z=14+(Math.sin(t*TAU+i)+1)*20;Q(24+i*17.5,y2+70-z,11,z,i==5?R:S,3)}const y3=y2+88;Q(12,y3,64,300-y3,R,12);Q(84,y3,84,300-y3,W,12);T('Live',126,y3+(300-y3)/2,18,K)},
+lower(t){bg(S);at(90,185,1.6,0,()=>guy(D));const k=out(t,.1,.26)-p(t,.86,.97),m=out(t,.2,.36)-p(t,.82,.93);clip(12,230,160,60,()=>{Q(12-150*(1-k),236,132,28,B);T('Asha Menon',20-150*(1-k),250,18,W,'left');Q(12-150*(1-m),264,104,20,Y);T('Plant manager',20-150*(1-m),274,12,K,'left',700)})},
+caps(t){bg(D);at(90,140,1.4,0,()=>guy(B));const w=['Nobody','reads','the','drawing'],i=Math.min(3,Math.floor(t*4)),z=23;[[0,1],[2,3]].forEach((r,l)=>{g.font=`600 ${z}px "General Sans",Arial,sans-serif`;const ws=r.map(n=>g.measureText(w[n]).width),tot=ws[0]+ws[1]+9;let x=90-tot/2;r.forEach((n,m)=>{if(n==i)Q(x-4,232+l*34,ws[m]+8,32,Y,5);T(w[n],x,249+l*34,z,n==i?K:n<i?W:'rgba(255,255,255,.45)','left');x+=ws[m]+9})})},
+title(t){bg(R);const k=i=>out(t,.05+i*.1,.28+i*.1)-p(t,.9,1);['The','₹4 lakh','mistake'].forEach((s,i)=>clip(0,92+i*46,180,46,()=>T(s,16,115+i*46+50*(1-k(i)),i==1?41:38,i==1?Y:W,'left')));Q(16,242,148*k(3),5,W)},
+callout(t){bg(W);at(80,195,1.35,0,()=>part(D,W));const h=[80+44.7,195],k=out(t,.12,.25),l=p(t,.25,.42),b=out(t,.42,.55);ring(h[0],h[1],11+Math.sin(t*25)*1.5,R,4,k);if(l>0)L([[h[0],h[1]-13],[h[0],mix(h[1]-13,92,l)]],R,3);if(b>0){Q(168-140*b,48,140*b,44,R,6);if(b>.8){T('Hole Ø 6.6',98,62,17,W);T('Too close to edge',98,80,12,W,'center',500)}}},
+count(t){bg(B);const k=out(t,.05,.7);T(Math.round(87*k)+'%',90,120,66,Y);T('of delays start here',90,165,14,W,'center',600);[.35,.5,.62,.87].forEach((v,i)=>{const h=110*v*out(t,.1+i*.08,.6+i*.08);Q(24+i*35,295-h,27,h,i==3?Y:'#6fa0a8',3)})},
+high(t){bg('#5a4f4a');at(90+(.5-t)*8,160,1.08+t*.12,-.04,()=>{Q(-68,-115,136,235,'rgba(0,0,0,.15)');Q(-72,-120,136,235,W);T('Purchase terms',-60,-98,13,K,'left',800);for(let i=0;i<13;i++)if(i!=5&&i!=6)Q(-60,-78+i*14,rnd(i)*30+80,4,G);const a=p(t,.2,.42),b=p(t,.42,.6);Q(-62,-14,112*a,15,Y);Q(-62,2,84*b,15,Y);T('Seller pays for all',-60,-6,12,K,'left',600);T('rejected parts.',-60,10,12,K,'left',600)})},
+map(t){bg('#4d7981');at(90,160,1.05+t*.25,-.05,()=>{P([[-85,-100],[-30,-125],[20,-95],[78,-110],[90,-30],[60,20],[75,90],[10,130],[-40,95],[-80,60],[-60,-10]],'#e6dcc9');L([[-30,-125],[-20,-40],[-60,-10]],G,1.5);L([[-20,-40],[60,20]],G,1.5);L([[-20,-40],[-5,60],[10,130]],G,1.5);const k=p(t,.12,.75),q=u=>[mix(mix(-50,-10,u),mix(-10,50,u),u),mix(mix(70,-60,u),mix(-60,-60,u),u)];const n=Math.ceil(40*k);L(Array.from({length:n+1},(_,i)=>q(Math.min(k,i/40))),R,4);C(-50,70,7,K);T('Pune',-50,88,13);const e=q(k);C(...e,7,R);C(...e,3,W);if(k>.97){T('Rotterdam',28,-78,13)}})},
+ui(t){bg(Y);const k=out(t,.02,.2),z=1+.55*(p(t,.45,.62)-p(t,.88,.98)),cx=mix(120,122,p(t,.2,.4)),cy=mix(290,206,p(t,.2,.4));at(90,160+(1-k)*250,1,0,()=>{g.scale(z,z);g.translate(-90-(z-1)*18,-160-(z-1)*36);Q(35,45,110,225,K,16);Q(40,50,100,215,W,12);Q(48,62,50,8,K,3);Q(48,78,84,62,S,6);at(90,109,.55,t*2,()=>part(B,S));Q(48,150,84,6,G,3);Q(48,162,60,6,G,3);const c=t>.43&&t<.5;Q(88,192,46,24,t>.46?R:B,6);T(t>.46?'Sent':'Send',111,204,12,W);if(c)ring(cx,cy,16,R,3);P([[cx,cy],[cx,cy+20],[cx+5,cy+15],[cx+13,cy+15]],K)})},
+comment(t){bg(D);at(90,215,1.6,0,()=>guy(R));const k=out(t,.08,.2),b=1+.12*Math.sin(cl((t-.08)/.25)*Math.PI*2)*(1-cl((t-.08)/.25));if(k>0)at(90,82,k*b,-.04,()=>{Q(-76,-34,152,62,W,12);P([[-50,26],[-32,26],[-54,42]],W);C(-56,-12,10,Y);T('Reply to a viewer',-40,-18,11,D,'left',500);T('Does it work',-40,-3,14,K,'left');T('on old files?',-40,13,14,K,'left')})},
+ba(t){const x=90+Math.sin(t*TAU)*62;bg(G);at(90,150,1.3,0,()=>{part('#8a8d96',G);L([[-50,-30],[-20,-5],[0,-40],[30,20]],K,3)});T('Before',14,30,17,K,'left');clip(x,0,300,320,()=>{bg(B);at(90,150,1.3,0,()=>part(Y,B));T('After',166,30,17,W,'right')});Q(x-2,0,4,320,W);C(x,160,16,W);L([[x-4,154],[x-9,160],[x-4,166]],K,2.5);L([[x+4,154],[x+9,160],[x+4,166]],K,2.5)},
+hud(t){bg('#241e28');const x=90+Math.sin(t*TAU)*26,y=150+Math.cos(t*TAU*2)*14;at(x,y,1,t*2,()=>part(G,'#241e28'));const s=mix(90,56,out(t,.05,.2));for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])L([[x+a*s,y+b*(s-16)],[x+a*s,y+b*s],[x+a*(s-16),y+b*s]],Y,3);L([[x+s,y-s],[x+s+8,y-s-18]],W,1.5);T('Part 97%',Math.min(x+s+8,172),y-s-28,13,W,'right',700);T(`x ${x.toFixed(1)}   y ${y.toFixed(1)}`,14,298,13,Y,'left',500)},
+sting(t){bg(B);const k=out(t,.05,.25);for(let i=0;i<3;i++){const a=out(t,.05+i*.07,.3+i*.07);at(90,140,1,(1-a)*4+i*TAU/3,()=>{P([[0,-8],[36*a,-46*a],[0,-58*a],[-36*a,-46*a]],[Y,W,R][i])})}const r=out(t,.33,.6);if(t>.33&&r<1)ring(90,140,40+r*90,W,5*(1-r)+.1);clip(0,215,180,40,()=>T('Your logo',90,236+40*(1-out(t,.38,.55)),25,W))},
+end(t){bg(Y);const b=1+.05*Math.sin(t*TAU*3);T('Comment',90,82,28);at(90,128,b,-.03,()=>{Q(-66,-26,132,52,K,8);T('GUIDE',0,2,36,Y)});T('and I will send it',90,175,16,K,'center',600);Q(18,212,144,40,W,20);C(38,232,11,B);const s='GUIDE'.slice(0,Math.floor(p(t,.25,.6)*5.99));T(s||'Add a comment',56,233,14,s?K:D,'left',s?800:500);C(143,232,13,t>.65?R:G);arrow(143,238,143,226,W,2.5)}
+};
+const ST={
+match:[[0,'Start on a clear shape'],[.333,'Cut: new object, same position'],[.667,'Cut again and the shape still holds']],
+jump:[[0,'One continuous take'],[.167,'Pause removed, framing shifts'],[.667,'Every gap gone, energy stays up']],
+smash:[[0,'Lull the viewer'],[.62,'Hard cut on the sound hit'],[.8,'Hold still and let it land']],
+jl:[[0,'Shot A, with its own sound'],[.36,'B is heard while A is still on screen'],[.566,'Picture catches up with the sound']],
+ramp:[[0,'Fast approach'],[.3,'Ease down at the key moment'],[.7,'Ease back up to full speed']],
+whip:[[0,'Hold the first scene'],[.42,'Pan fast, blur hides the cut'],[.58,'Settle on the new scene']],
+invis:[[0,'First location'],[.3,'Object fills the lens, cut hides here'],[.7,'New location, no visible cut']],
+cold:[[0,'Show the ending first'],[.4,'Rewind with a time card'],[.7,'Start the real story']],
+beat:[[0,'One shot per beat'],[.5,'Each cut lands on the pulse'],[.875,'Finish on the strongest beat']],
+freeze:[[0,'Subject in motion'],[.38,'Freeze and cut out'],[.44,'Name and fact slide in']],
+crash:[[0,'Normal framing'],[.33,'Snap in on the first key word'],[.66,'Snap again, eyes fill the frame']],
+dolly:[[0,'Subject fills a set size'],[.25,'Background grows, subject does not'],[.85,'The world has closed in']],
+para:[[0,'Split the picture into layers'],[.33,'Near layers move most'],[.66,'Far layers barely move']],
+behind:[[0,'Type enters from one side'],[.35,'The person covers part of it'],[.75,'Depth without a 3D scene']],
+split:[[0,'Panels slide in one by one'],[.5,'All shots play together'],[.8,'The eye compares them']],
+bullet:[[0,'Everything freezes mid-air'],[.33,'Only the camera travels'],[.66,'Depth shows from every side']],
+hyper:[[0,'Camera covers real distance'],[.4,'Hours pass in seconds'],[.75,'Horizon stays locked']],
+zoom:[[0,'Push into the picture'],[.33,'The next picture is inside it'],[.66,'The loop never ends']],
+scrib:[[0,'Trace the subject loosely'],[.2,'Redraw every few frames so it wobbles'],[.45,'Add arrows and notes']],
+cine:[[0,'Everything is a still photo'],[.33,'One masked area keeps moving'],[.66,'The end matches the start']],
+kinetic:[[0,'First word slams in'],[.16,'Size follows the voice'],[.72,'New layout for the punchline']],
+collage:[[0,'Paper shapes drop in'],[.18,'Cut-out photo lands on top'],[.4,'Label and tape give the context']],
+iso:[[0,'Fixed angle, no perspective'],[.33,'Blocks rise and fall as values'],[.66,'The whole system stays in view']],
+morph:[[0,'Circle becomes square'],[.25,'Square becomes flower'],[.5,'Flower becomes triangle'],[.75,'Back to where it began']],
+liquid:[[0,'Liquid rises from below'],[.2,'A drop splits and wobbles'],[.7,'The wave clears the frame']],
+stop:[[0,'Pose, hold, pose'],[.33,'Only a few poses per second'],[.66,'Small jitter feels handmade']],
+explode:[[0,'Whole assembly'],[.12,'Parts separate along one axis'],[.45,'Each part gets a name'],[.85,'Reassemble']],
+trim:[[0,'Main outline draws itself'],[.28,'Details follow in order'],[.5,'Dimension arrives last']],
+half:[[0,'Image becomes dots'],[.33,'Dot size sets the tone'],[.66,'Two inks overlap, slightly off']],
+glitch:[[0,'Clean signal'],[.2,'Colours split, strips jump'],[.42,'Back to clean, so it reads'],[.68,'One short echo']],
+cel:[[0,'Stretch on the way down'],[.44,'Squash and impact lines'],[.58,'Stretch on the rebound']],
+bento:[[0,'Balanced tiles'],[.15,'One tile grows to lead'],[.42,'The grid rebalances around it'],[.75,'Return to rest']],
+lower:[[0,'Speaker on screen'],[.1,'Name bar slides in, role follows'],[.36,'Hold long enough to read'],[.82,'Leave the way it came']],
+caps:[[0,'Word lights as it is spoken'],[.5,'Highlight moves with the voice'],[.75,'Two short lines, never more']],
+title:[[0,'Lines rise from a mask'],[.3,'Key figure takes the accent'],[.4,'Rule closes the card'],[.9,'Clear']],
+callout:[[0,'Show the object alone'],[.12,'Ring marks the spot'],[.25,'Line leads the eye out'],[.42,'Label names the problem']],
+count:[[0,'Number starts at zero'],[.15,'Bars grow with the count'],[.7,'Stop, and hold the figure']],
+high:[[0,'Establish the page'],[.2,'Marker sweeps the first line'],[.42,'Marker finishes the sentence'],[.6,'Slow push while they read']],
+map:[[0,'Origin marked'],[.12,'Route draws, camera drifts'],[.75,'Destination lands with its name']],
+ui:[[0,'Device rises into frame'],[.2,'Cursor travels to the action'],[.43,'Click'],[.5,'Camera pushes in on the result']],
+comment:[[0,'Speaker on screen'],[.08,'Comment pops in with a bounce'],[.33,'It stays while you answer']],
+ba:[[0,'Divider in the middle'],[.12,'Slide to reveal the old'],[.62,'Slide back to reveal the new']],
+hud:[[0,'Brackets lock on'],[.2,'Label follows the object'],[.6,'Live values change with it']],
+sting:[[0,'Pieces spin together'],[.33,'Pulse on the sound hit'],[.4,'Name rises and holds']],
+end:[[0,'One request only'],[.25,'Show the exact word to type'],[.65,'Send button lights up']]};
+const AC={cuts:'#f0856a',looks:'#72c5c1',styles:'#dc9fbb',templates:'#e4b872',combos:'#f0856a'},SEAM='para bullet cine zoom iso morph half ba hud'.split(' ');
+// section, id, name, aka, creator-term?, what, use, example, remotion build
+const A=[
+['cuts','match','Match cut','Graphic match, match on action',0,'Two shots share a shape, position or movement, so the cut feels like a transformation.','A hook that links your product to an everyday object.','2001: A Space Odyssey, bone to spacecraft','Two Sequences with the subject at identical x, y and scale. Hard cut.'],
+['cuts','jump','Jump cut','Pause trimming',0,'Cuts within the same shot, so the subject skips forward in time.','Talking heads. Hide it with a small scale change.','Breathless (Jean-Luc Godard)','Cut on silences from the transcript; alternate scale 1.0 and 1.12.'],
+['cuts','smash','Smash cut','Hard contrast cut',0,'An abrupt jump between opposites: quiet to loud, still to frantic.','The turn from “everything is fine” to the problem.','Common in Edgar Wright’s comedies','Zero-frame cut with the sound hit on the same frame.'],
+['cuts','jl','J-cut and L-cut','Split edit',0,'Sound and picture change at different moments. In a J-cut you hear the next shot before you see it.','Making voiceover and b-roll flow without gaps.','Standard in film dialogue','Offset the Audio from its video by 6 to 12 frames.'],
+['cuts','ramp','Speed ramp','Time remapping, velocity edit',0,'Playback speed changes smoothly inside one shot, usually fast, slow, fast.','Machines, sport, a product reveal.','300 (Zack Snyder), battle scenes','Map frame to source time with an eased curve; add @remotion/motion-blur.'],
+['cuts','whip','Whip pan transition','Swish pan',0,'A fast blurred pan ends one shot and starts the next, hiding the cut.','Moving between places or topics with energy.','Whiplash, band and conductor','translateX both scenes in 6 to 8 frames under directional blur.'],
+['cuts','invis','Invisible cut','Hidden cut, foreground wipe, mask transition',0,'Something crosses the lens and the scene has changed behind it.','Walking shots, “before and after” places.','1917 and Rope, disguised long takes','Animate a clip-path that follows the object’s edge.'],
+['cuts','cold','Cold open','In medias res, flash-forward open',0,'Start on the outcome or the crisis, then go back to explain it.','The first two seconds of a story reel.','Breaking Bad episode openings','Reuse a 1 to 2 second Sequence from the ending at frame 0.'],
+['cuts','beat','Beat-synced montage','Rhythmic montage, cut to the beat',0,'A run of short shots changes exactly on the music’s beats.','Recaps, launches, feature lists.','Baby Driver, action cut to songs','Frames per beat = fps × 60 ÷ BPM. Cut on multiples.'],
+['cuts','freeze','Freeze frame','Freeze-frame character intro',0,'Action stops, the subject is cut out and a name or fact lands beside it.','Introducing people, roles or parts.','Snatch and Goodfellas','Freeze component, plus a cut-out PNG with a white stroke.'],
+['cuts','crash','Crash zoom','Punch-in, snap zoom',0,'A sudden zoom toward the subject on a key word. When it is done by cropping in the edit, it is a punch-in.','Emphasis in a talking head.','Kill Bill','Scale 1 to 1.5 in 3 to 4 frames, with the origin on the eyes.'],
+['looks','dolly','Dolly zoom','Vertigo effect, zolly',0,'The subject stays the same size while the background stretches or closes in.','A moment of realisation or dread.','Vertigo; Jaws, beach scene','Cut out the subject and scale only the background plate.'],
+['looks','para','2.5D parallax','Multiplane, 3D photo effect',0,'A flat picture is split into layers that move at different speeds.','Bringing stills and archive photos alive.','The Kid Stays in the Picture','3 to 5 layers, each with a translate multiplier for depth.'],
+['looks','behind','Text behind subject','Depth text, subject occlusion',1,'Big type passes behind the person, which gives the frame depth.','A one-word hook over a speaker.','Common on magazine covers','Video, then text, then a matted copy of the video on top.'],
+['looks','split','Split screen','Multi-panel, multicam split',0,'Several shots play at once in separate panels.','Comparisons, reactions, parallel jobs.','The Thomas Crown Affair (1968)','AbsoluteFill panels that spring in 4 frames apart.'],
+['looks','bullet','Bullet time','Frozen moment, time-slice',0,'Time stops or crawls while the camera travels round the subject.','A product hero shot.','The Matrix, rooftop dodge','@remotion/three: freeze the scene, orbit only the camera.'],
+['looks','hyper','Hyperlapse','Moving time-lapse',0,'A time-lapse whose camera covers real distance.','Factory walk-throughs, travel, build days.','Koyaanisqatsi is the time-lapse landmark','Shoot stills at even steps, stabilise, play as an image sequence.'],
+['looks','zoom','Infinite zoom','Droste effect, zoom-through',0,'Each picture contains the next one, so the camera never stops going in.','Going from the big picture to one detail.','Powers of Ten (Eames)','Nested scenes scaled exponentially, not linearly.'],
+['looks','scrib','Scribble animation','Doodle overlay, hand-drawn rotoscoping',0,'Rough drawn lines wobble over live footage.','Playful emphasis on people or objects.','A-ha, Take On Me (full rotoscoping)','SVG paths redrawn with a new seed every 2 to 3 frames.'],
+['looks','cine','Cinemagraph','Living photo',0,'A still photograph in which one small area moves in a perfect loop.','Quiet, premium product shots.','Kevin Burg and Jamie Beck coined the term','Still image with a masked, seamlessly looping video.'],
+['styles','kinetic','Kinetic typography','Kinetic type, animated type',0,'The words are the picture. Size, speed and position carry the voice.','Voiceover reels with no footage.','“Weird Al” Yankovic, Word Crimes','One spring per word, timed from word-level captions.'],
+['styles','collage','Mixed-media collage','Paper cut-out, Vox-style explainer',0,'Cut-out photos, torn paper and tape move at a low frame rate.','History, business stories, explainers.','Vox explainers; Terry Gilliam for Monty Python','Hold each pose 2 frames at 24 fps, add texture and slight jitter.'],
+['styles','iso','Isometric animation','Axonometric, 2.5D illustration',0,'Objects are drawn at a fixed angle with no perspective.','Factories, systems, supply chains.','Monument Valley (game)','CSS rotateX and rotateZ planes, or an orthographic camera.'],
+['styles','morph','Shape morphing','Shape tween, morph transition',0,'One shape changes into another without a cut.','Linking ideas in a logic chain.','Common in logo and icon animation','interpolatePath from @remotion/paths.'],
+['styles','liquid','Liquid motion','Fluid animation, liquid transition',0,'Blobs, splashes and waves wipe or build the scene.','Energetic transitions and reveals.','A long-running template category','SVG paths driven by @remotion/noise.'],
+['styles','stop','Stop motion','Claymation, stepped animation',0,'Objects are moved a little between frames, so motion looks handmade.','Tactile product stories.','Wallace & Gromit; Sledgehammer','Quantise the frame: Math.floor(frame / 3) * 3.'],
+['styles','explode','Exploded view','Product teardown',0,'An assembly comes apart along an axis so each part can be named.','Hardware, engineering, how it works.','Technical manuals; phone launch films','Animate each layer’s offset with a stagger, then bring in labels.'],
+['styles','trim','Line-art draw-on','Trim paths, self-drawing line, write-on',0,'Outlines draw themselves in, like a pen on paper.','Technical drawings and diagrams.','“Trim Paths” is the After Effects tool name','evolvePath from @remotion/paths.'],
+['styles','half','Halftone and risograph','Print texture, riso look',0,'Images break into dots with a few misregistered ink colours.','Bold posters that move.','Spider-Man: Into the Spider-Verse','Dot grid sized by brightness, with multiply blend.'],
+['styles','glitch','Glitch','RGB split; datamosh is a separate technique',0,'Colour channels separate and strips jump, like a broken signal.','Errors, warnings, a quick transition. Keep it short.','Mr. Robot, title treatment','Three tinted copies in screen blend with seeded slice offsets.'],
+['styles','cel','Cel animation','Frame-by-frame, traditional 2D',0,'Every pose is drawn, with squash, stretch and impact lines.','Accents on top of clean graphics.','Classic hand-drawn cartoons','Drawn image sequence at 12 fps over a 30 fps comp.'],
+['styles','bento','Bento grid animation','Modular grid, tile layout',1,'Rounded tiles resize and swap, each showing one fact.','Feature summaries.','Popularised by product keynote slides','Interpolate one shared set of column and row sizes.'],
+['templates','lower','Lower third','Name strap, chyron, super',0,'Name and role in the lower part of the frame.','First time a speaker appears.','Every news channel','Two masked bars, 4 frames apart. Hold 3 seconds.'],
+['templates','caps','Word-by-word captions','Karaoke captions, Hormozi-style captions',1,'Captions highlight each word as it is spoken.','Speech watched without sound.','Alex Hormozi’s short clips','createTikTokStyleCaptions from @remotion/captions.'],
+['templates','title','Title card','Opener, typographic title',0,'A full frame of type that states the subject.','The opening promise or a chapter break.','Saul Bass and Stranger Things titles','Lines rise from behind a clip mask, 3 frames apart.'],
+['templates','callout','Call-out','Leader-line annotation',0,'A marker, a line and a label point at one detail.','Showing exactly where the problem is.','Engineering drawings','Animate ring, then line, then box in that order.'],
+['templates','count','Animated infographic','Number counter, data visualisation',0,'Figures count up while a chart grows to match.','One surprising number.','Hans Rosling’s bubble charts','Interpolate the value; use tabular figures to stop jitter.'],
+['templates','high','Document highlight','Text highlighter, article pull-quote',0,'The camera drifts over a page as a marker highlights a line.','Proof: contracts, standards, headlines.','Vox and news explainers','Scale highlight rectangles in X behind the text, line by line.'],
+['templates','map','Map route animation','Travel map, animated map',0,'A line travels between places while the map moves.','Supply chains and origin stories.','Indiana Jones, red travel line','evolvePath over a map, with the camera following its tip.'],
+['templates','ui','Device mockup','UI animation, screen replacement',0,'An app screen in a device, with a cursor and zoom to each action.','Software demos.','Most app launch films','Screenshot layers, eased cursor, camera zoom on click.'],
+['templates','comment','Comment sticker','Reply-to-comment overlay',1,'A viewer’s comment sits on screen and the video answers it.','Hooks taken from real questions.','A built-in reply format on Instagram and TikTok','White card, spring scale with a small overshoot.'],
+['templates','ba','Before-and-after wipe','Comparison slider, split wipe',0,'A dividing line slides between two versions of the same frame.','Transformation and correction.','VFX breakdown reels','Two aligned layers; animate clip-path inset.'],
+['templates','hud','HUD overlay','Motion-tracked label, FUI',0,'Brackets and data follow an object as if software is reading it.','Inspection, AI and measurement.','Iron Man helmet view','Store tracked x and y per frame, position the brackets from it.'],
+['templates','sting','Logo sting','Logo reveal, bumper, ident',0,'A two-second branded animation with a sound.','The end of a reel, rarely the start.','Netflix opening sound and logo','Keep under 60 frames at 30 fps.'],
+['templates','end','End card','CTA card, end screen',0,'The final frame asks for one action and shows how to do it.','Comments, follows, link clicks.','YouTube end screens','Hold at least 2 seconds, inside the safe area.']
+].map(([sec,id,name,aka,sl,what,use,ex,build])=>({sec,id,name,aka,sl,what,use,ex,build}));
+const POST={ramp:.5,whip:.48,smash:.75,cold:.2,kinetic:.6,collage:.8,scrib:.8,crash:.8,glitch:.3,callout:.7,high:.7,map:.8,ui:.3,trim:.8,title:.7,split:.7,explode:.6,sting:.8,end:.75,ba:.05,freeze:.7,liquid:.5,count:.8,stop:.18,cel:.2,behind:.45,beat:.3,jump:.3,match:.1};
+const len=id=>({beat:4,jump:3.6,explode:6,cold:5,jl:5,bullet:7,para:6,cine:5,zoom:7,iso:5,morph:7,half:6,dolly:4.5,hyper:6})[id]||4.5;
+const paint=(cv,id,t)=>{const w=cv.clientWidth;if(!w)return;const d=Math.min(devicePixelRatio||1,2),n=Math.round(w*d),m=Math.round(n*16/9);if(cv.width!==n||cv.height!==m){cv.width=n;cv.height=m}g=cv.getContext('2d');g.setTransform(n/180,0,0,n/180,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';t=cl(t)*.9999;F[id](t);
+let l=g.createRadialGradient(60,40,20,90,150,240);l.addColorStop(0,'rgba(255,244,225,.13)');l.addColorStop(.45,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(10,6,14,.34)');g.fillStyle=l;g.fillRect(0,0,180,320);
+if(!still&&!SEAM.includes(id)){const e=1-Math.min(p(t,0,.035),1-p(t,.965,1));if(e>0){g.fillStyle=`rgba(18,14,21,${e})`;g.fillRect(0,0,180,320)}}};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const li=(id,b)=>ST[id].map(([a,s])=>`<li>${b?`<button data-t="${a}">${s}</button>`:s}</li>`).join('');
+const at0=(id,t)=>{let k=0;ST[id].forEach((s,i)=>{if(t>=s[0])k=i});return k},light=(ol,id,t)=>{const k=at0(id,t);if(ol&&ol._k!==k){ol._k=k;[...ol.children].forEach((c,i)=>c.classList.toggle('on',i==k))}};
+for(const s of['cuts','looks','styles','templates'])$('#'+s+' .grid').innerHTML=A.filter(a=>a.sec==s).map(a=>`<article class="card" id="s-${a.id}"><button data-id="${a.id}" aria-label="Open ${a.name} in the large player"><canvas data-id="${a.id}"></canvas></button><div class="txt"><h3>${a.name}</h3>${a.sl?'<span class="slang">Creator term</span>':''}<small>Also: ${a.aka}</small><p>${a.what}</p></div><div class="more"><ol class="steps">${li(a.id)}</ol><dl><div><dt>Use for</dt> <dd>${a.use[0].toLowerCase()+a.use.slice(1)}</dd></div><div><dt>Seen in</dt> <dd>${a.ex}</dd></div><div><dt>Remotion</dt> <dd>${a.build}</dd></div></dl><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.name+' '+(a.sec=='templates'?'motion graphics template':a.sec=='styles'?'motion graphics examples':'editing examples'))}">Real examples on YouTube</a></div></article>`).join('');
+const N=id=>A.find(a=>a.id==id).name;
+$('.rec').innerHTML=[
+['Product or CAD reel','Lets the object carry the attention, then points at one problem.','match','explode','callout'],
+['Talking head','Adds pace and depth without covering the face.','behind','caps','end'],
+['Voiceover explainer, no footage','Proof on paper builds trust while the type keeps the pace.','kinetic','collage','high'],
+['Software demo','Shows the result first, then the few clicks that got there.','cold','ui','ba'],
+['Story or build-in-public','Opens on the turning point and introduces who was involved.','smash','freeze','end']
+].map(([n,w,...x])=>`<div><h3>${n}</h3><p>${w}</p><div class="track">${x.map((i,k)=>`<a href="#s-${i}" ><canvas data-id="${i}"></canvas><span>${N(i)}<small>${['Hook, 0 to 3 s','Body, 3 to 24 s','Finish, 24 to 30 s'][k]}</small></span></a>`).join('')}</div></div>`).join('');
+let booted=false,hashT=0,cur=-1,ht=0,play=!still,last=0,target=AC.cuts,auto=false,settle=0;
+const vis=new Set(),scrub=$('#scrub'),reel=$('#reel'),strip=$('#strip'),player=$('#player'),M=A.length,pt=id=>POST[id]??.55,mod=i=>(i+M)%M;
+const SEC={cuts:'Cuts',looks:'Camera',styles:'Motion styles',templates:'Templates'};
+reel.innerHTML=A.map((a,i)=>`<div class="slide" data-k="${i}"><canvas></canvas></div>`).join('');
+strip.innerHTML=A.map((a,i)=>`<button data-k="${i}" aria-label="${a.name}"${i&&A[i-1].sec!=a.sec?' class="gap"':''}><canvas></canvas></button>`).join('');
+const slides=[...reel.children],thumbs=[...strip.children],cvs=slides.map(x=>x.firstChild);
+const setS=()=>{scrub.value=ht*1000;scrub.style.setProperty('--v',ht*100+'%');light($('#now ol'),A[cur].id,ht)},draw=()=>paint(cvs[cur],A[cur].id,ht);
+const mid=(box,el,far)=>box.scrollTo({left:el.offsetLeft-(box.clientWidth-el.offsetWidth)/2,behavior:still||far?'instant':'smooth'});
+const label=()=>{$('#play').innerHTML=play?'<svg viewBox="0 0 20 20"><path d="M5 3h3.500v14H5zM11.500 3H15v14h-3.500z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5.500 3v14L17 10z"/></svg>';$('#play').setAttribute('aria-label',play?'Pause':'Play')};
+// The reel is a native scroller: swiping selects the centred slide, and buttons, keys and thumbnails scroll to one.
+const show=(i,scroll=true)=>{i=mod(i);const far=cur<0||Math.abs(i-cur)>2,a=A[i];if(i!==cur){if(cur>=0){slides[cur].classList.remove('is');thumbs[cur].classList.remove('is');thumbs[cur].removeAttribute('aria-current')}cur=i;ht=still?pt(a.id):0;slides[i].classList.add('is');thumbs[i].classList.add('is');thumbs[i].setAttribute('aria-current','true');
+$('#name').innerHTML=`<span>${SEC[a.sec]}, ${i+1} of ${M}</span><b>${a.name}</b>`;$('#now').innerHTML=`<p>${a.what}</p><ol class="steps">${li(a.id,1)}</ol>`;$('#next span').textContent='Next: '+A[mod(i+1)].name;player.style.setProperty('--ac',AC[a.sec]);setS();draw();mid(strip,thumbs[i],far);if(booted){clearTimeout(hashT);hashT=setTimeout(()=>{if(location.hash!=='#'+a.id)location.replace('#'+a.id)},500)}}
+if(scroll){auto=true;mid(reel,slides[i],far);clearTimeout(settle);settle=setTimeout(()=>auto=false,900)}};
+const near=()=>{const c=reel.scrollLeft+reel.clientWidth/2,w=slides[0].offsetWidth;return Math.max(0,Math.min(M-1,Math.floor((c-slides[0].offsetLeft)/w)))};
+reel.addEventListener('scroll',()=>{if(!auto){const n=near();if(n!==cur)show(n,false)}},{passive:true});
+for(const e of['pointerdown','touchstart','wheel'])reel.addEventListener(e,()=>{auto=false},{passive:true});
+const toggle=()=>{play=!play;label()};
+reel.onclick=e=>{const d=e.target.closest('.slide');if(d)+d.dataset.k===cur?toggle():show(+d.dataset.k)};
+reel.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();show(cur+d)}else if(e.key===' '){e.preventDefault();toggle()}};
+strip.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};
+$('#play').onclick=toggle;$('#next').onclick=()=>show(cur+1);$('#prev').onclick=()=>show(cur-1);
+scrub.oninput=()=>{play=false;label();ht=scrub.value/1000;setS();draw()};
+$('#now').onclick=e=>{const b=e.target.closest('button');if(b){ht=+b.dataset.t+.001;setS();draw()}};
+document.querySelectorAll('.card>button').forEach(b=>b.onclick=()=>{show(A.findIndex(a=>a.id==b.dataset.id));if(!still){play=true;label()}(innerWidth>820?player:$('#name')).scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
+const cards=[...document.querySelectorAll('canvas[data-id]')];cards.forEach(c=>c._ol=c.closest('.card')?.querySelector('ol'));
+const posters=()=>{cards.forEach(c=>{paint(c,c.dataset.id,pt(c.dataset.id));light(c._ol,c.dataset.id,pt(c.dataset.id))});thumbs.forEach((b,i)=>paint(b.firstChild,A[i].id,pt(A[i].id)));near2.forEach(k=>paint(cvs[k],A[k].id,k===cur?ht:pt(A[k].id)))};
+const near2=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));
+[...cards,reel].forEach(c=>io.observe(c));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{const k=+e.target.dataset.k;if(e.isIntersecting){near2.add(k);paint(cvs[k],A[k].id,k===cur?ht:pt(A[k].id))}else near2.delete(k)}),{root:reel,rootMargin:'0px 60%'});
+slides.forEach(x=>io2.observe(x));
+// Background: slow coloured light, flowing easing curves and projector dust. Tint follows the section in view.
+const sky=$('#sky'),hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let tint=hex(target),sl=0,seen=-2;
+const secs=[...document.querySelectorAll('main section')],links=[...document.querySelectorAll('nav a')];
+const where=()=>{let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});links.forEach((l,i)=>l.classList.toggle('on',i==k));const a=k<0?AC[A[cur].sec]:AC[secs[k].id];target=a;if(k!==seen){seen=k;$('nav').style.setProperty('--ac',a);mid($('nav'),links[Math.max(0,k)])}};
+const drawSky=n=>{const W2=Math.round(innerWidth*.6),H=Math.round(sky.clientHeight*.6);if(sky.width!==W2||sky.height!==H){sky.width=W2;sky.height=H}const c=sky.getContext('2d'),s=n/1000,y0=scrollY;where();const to=hex(target);tint=tint.map((v,i)=>v+(to[i]-v)*(still?1:.045));const col=a=>`rgba(${tint.map(Math.round)},${a})`;
+c.fillStyle='#120e15';c.fillRect(0,0,W2,H);
+const R0=Math.max(W2,H);[[.82,.12,.62,.17,.05,0],[.1,.75,.55,.1,.04,2],[.55,1.05,.5,.09,.06,4]].forEach(([x,y,r,a,sp,o],i)=>{const X=(x+Math.sin(s*sp*2+o)*.12)*W2,Y1=(y+Math.cos(s*sp*1.6+o)*.12)*H,l=c.createRadialGradient(X,Y1,0,X,Y1,r*R0);l.addColorStop(0,i==1?`rgba(70,110,125,${a*1.5})`:col(a));l.addColorStop(1,'rgba(18,14,21,0)');c.fillStyle=l;c.fillRect(0,0,W2,H)});
+c.lineWidth=.7;for(let i=0;i<14;i++){const k=i/13;c.strokeStyle=col(.05+.1*Math.sin(k*Math.PI));c.beginPath();const b=H*(.28+k*.4)-y0*.02%40;c.moveTo(-10,b+Math.sin(s*.16+k*2)*H*.18);c.bezierCurveTo(W2*.35,b+Math.sin(s*.21+k*2.6)*H*.42,W2*.6,b+Math.cos(s*.18+k*2.2)*H*.42,W2+10,b+Math.cos(s*.14+k*1.7)*H*.2);c.stroke()}
+for(let i=0;i<46;i++){const z=.3+rnd(i)*.7,x=(rnd(i+9)*W2+s*5*z+Math.sin(s*.3+i)*8)%W2,y=(((rnd(i+31)*H-s*4*z-y0*.05*z)%H)+H)%H;c.fillStyle=`rgba(255,240,220,${(.1+.22*(.5+.5*Math.sin(s*.7+i*2)))*z})`;c.beginPath();c.arc(x,y,z*1.1,0,TAU);c.fill()}};
+const loop=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;if(n-sl>30){sl=n;drawSky(n)}if(play&&vis.has(reel)){ht=(ht+dt/(len(A[cur].id)*1.25))%1;setS();draw()}vis.forEach(c=>{if(c!==reel){const id=c.dataset.id,t=(n/1000/(len(id)*1.25)+pt(id))%1;paint(c,id,t);light(c._ol,id,t)}});requestAnimationFrame(loop)};
+// Every style has its own address, such as #dolly.
+const fromHash=()=>A.findIndex(a=>'#'+a.id===location.hash);
+show(Math.max(0,fromHash()));booted=true;addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&i!==cur)show(i)});
+if(self===top&&navigator.clipboard){const k=$('#link'),icon=k.innerHTML;k.hidden=false;k.onclick=()=>navigator.clipboard.writeText(location.href.split('#')[0]+'#'+A[cur].id).then(()=>{$('#said').textContent='Link copied';k.innerHTML='<svg viewBox="0 0 20 20"><path d="M8 15.200 3 10.200l1.500-1.500L8 12.200l7.500-7.500L17 6.200z"/></svg>';setTimeout(()=>{k.innerHTML=icon;$('#said').textContent=''},1600)}).catch(()=>{$('#said').textContent='Could not copy the link'})}
+label();posters();document.fonts?.ready.then(posters);let bw=0;const ro=new ResizeObserver(()=>{if(bw===innerWidth)return;bw=innerWidth;posters();mid(reel,slides[cur],true);if(still)drawSky(0)});ro.observe(document.body);
+if(still){drawSky(0);addEventListener('scroll',()=>drawSky(0),{passive:true})}else requestAnimationFrame(loop);
+}
+</script></body></html>
